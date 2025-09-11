@@ -18,9 +18,9 @@ public class SecurityBeansConfig {
 
     @Bean
     public UserDetailsService userDetailsService(UserService userService) {
-        return username -> {
-            User u = userService.findByUsername(username);
-            if (u == null) throw new UsernameNotFoundException("User not found: " + username);
+        return email -> {
+            var u = userService.findByEmail(email);
+            if (u == null) throw new UsernameNotFoundException("User not found by email: " + email);
             return u;
         };
     }

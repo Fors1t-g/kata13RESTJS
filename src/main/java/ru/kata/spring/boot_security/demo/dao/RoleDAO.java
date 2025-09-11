@@ -8,6 +8,6 @@ public interface RoleDAO {
     List<Role> findAll();
     Role findById(Long id);
     Role findByName(String name);
-    void save(Role role);
+    Role save(Role role);
     void delete(Long id);
 }

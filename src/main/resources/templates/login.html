@@ -1,15 +1,45 @@
-<form th:action="@{/perform_login}" method="post">
-    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-    <div>
-        <label>Username:</label>
-        <input type="text" name="username" required>
-    </div>
-    <div>
-        <label>Password:</label>
-        <input type="password" name="password" required>
-    </div>
-    <button type="submit">Login</button>
-</form>
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security"
+      lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign in</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          crossorigin="anonymous">
+</head>
+<body class="bg-light">
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-sm">
+                <div class="card-header">Sign in</div>
+                <div class="card-body">
+                    <form th:action="@{/login}" method="post">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input id="email" name="email" type="email" class="form-control" required autofocus>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input id="password" name="password" type="password" class="form-control" required>
+                        </div>
 
-<div th:if="${param.error}" style="color:red">Неверный логин или пароль</div>
-<div th:if="${param.logout}" style="color:green">Вы вышли из системы</div>
+                        <div th:if="${param.error}" class="alert alert-danger mb-3">Invalid email or password</div>
+                        <div th:if="${param.logout}" class="alert alert-success mb-3">You have been logged out</div>
+
+                        <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+                    </form>
+                </div>
+            </div>
+            <div th:if="${#authentication != null}">
+                Вы вошли как <b th:text="${#authentication.name}">user</b>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

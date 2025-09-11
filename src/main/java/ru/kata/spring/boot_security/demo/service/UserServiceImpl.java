@@ -7,6 +7,7 @@ import ru.kata.spring.boot_security.demo.dao.UserDAO;
 import ru.kata.spring.boot_security.demo.model.User;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 @Transactional(readOnly = true)
@@ -54,6 +55,24 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional
+    public User update(User form) {
+        User persisted = userDAO.findById(form.getId());
+        if (persisted == null) {
+            throw new IllegalArgumentException("User not found: id=" + form.getId());
+        }
+        persisted.setUsername(form.getUsername());
+        persisted.setName(form.getName());
+        persisted.setEmail(form.getEmail());
+        persisted.setAge(form.getAge());
+        persisted.setRoles(form.getRoles());
+        if (form.getPassword() != null && !form.getPassword().isBlank()) {
+            persisted.setPassword(passwordEncoder.encode(form.getPassword()));
+        }
+        return userDAO.save(persisted);
+    }
+
+    @Override
+    @Transactional
     public void delete(Long id) {
         userDAO.delete(id);
     }
@@ -61,5 +80,17 @@ public class UserServiceImpl implements UserService {
     @Override
     public User findByUsername(String username) {
         return userDAO.findByUsername(username);
+    }
+
+    @Override
+    @Transactional
+    public User findByEmail(String email) { return userDAO.findByEmail(email);}
+
+    @Override
+    @Transactional
+    public User create(User user) {
+        Objects.requireNonNull(user.getPassword(), "Password must be provided for create");
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        return userDAO.save(user);
     }
 }

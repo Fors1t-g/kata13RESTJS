@@ -31,12 +31,13 @@ public class RoleDAOImpl implements RoleDAO {
     }
 
     @Override
-    public void save(Role role) {
+    public Role save(Role role) {
         if (role.getId() == null) {
             em.persist(role);
         } else {
             em.merge(role);
         }
+        return role;
     }
 
     @Override

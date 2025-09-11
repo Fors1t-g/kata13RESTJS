@@ -11,4 +11,7 @@ public interface RoleService {
     Role findOrCreate(String name);
     void save(Role role);
     void delete(Long id);
+    List<Role> resolveByNameList(List<String> names);
+    Role create(Role role);
+
 }

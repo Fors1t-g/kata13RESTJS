@@ -6,6 +6,8 @@ import ru.kata.spring.boot_security.demo.dao.RoleDAO;
 import ru.kata.spring.boot_security.demo.model.Role;
 
 import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional(readOnly = true)
@@ -53,4 +55,20 @@ public class RoleServiceImpl implements RoleService {
     public void delete(Long id) {
         roleDAO.delete(id);
     }
+
+    @Override
+    public List<Role> resolveByNameList(List<String> names) {
+        return names == null ? java.util.Collections.emptyList()
+                : names.stream()
+                .map(this::findByName)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toList());
+    }
+    @Override
+    @Transactional
+    public Role create(Role role) {
+        Objects.requireNonNull(role.getName());
+        return roleDAO.save(role);
+    }
+
 }

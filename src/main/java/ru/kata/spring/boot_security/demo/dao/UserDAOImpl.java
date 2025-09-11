@@ -24,12 +24,13 @@ public class UserDAOImpl implements UserDAO {
     }
 
     @Override
-    public void save(User user) {
+    public User save(User user) {
         if (user.getId() == null) {
             entityManager.persist(user);
         } else {
             entityManager.merge(user);
         }
+        return user;
     }
 
     @Override
@@ -48,5 +49,14 @@ public class UserDAOImpl implements UserDAO {
                 .getSingleResult();
     }
 
+    @Override
+    public User findByEmail(String email) {
+        return entityManager.createQuery(
+                        "select distinct u from User u " +
+                                "left join fetch u.roles " +
+                                "where u.email = :email", User.class)
+                .setParameter("email", email)
+                .getSingleResult();
+    }
 
 }

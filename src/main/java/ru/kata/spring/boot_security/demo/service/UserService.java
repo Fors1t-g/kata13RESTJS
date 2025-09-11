@@ -11,4 +11,7 @@ public interface UserService {
     public void save(User user);
     public void delete(Long id);
     public User findByUsername(String username);
+    public User findByEmail(String email);
+    User create(User user);
+    User update(User user);
 }
