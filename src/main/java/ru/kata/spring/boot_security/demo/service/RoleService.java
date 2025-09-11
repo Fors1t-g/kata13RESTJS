@@ -13,5 +13,5 @@ public interface RoleService {
     void delete(Long id);
     List<Role> resolveByNameList(List<String> names);
     Role create(Role role);
-
+    List<Role> findByNames(List<String> names);
 }

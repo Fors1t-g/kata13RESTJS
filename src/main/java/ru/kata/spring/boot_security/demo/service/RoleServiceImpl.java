@@ -70,5 +70,9 @@ public class RoleServiceImpl implements RoleService {
         Objects.requireNonNull(role.getName());
         return roleDAO.save(role);
     }
+    @Override
+    public List<Role> findByNames(List<String> names) {
+        return roleDAO.findByNames(names);
+    }
 
 }

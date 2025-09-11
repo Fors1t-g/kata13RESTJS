@@ -10,4 +10,5 @@ public interface RoleDAO {
     Role findByName(String name);
     Role save(Role role);
     void delete(Long id);
+    List<Role> findByNames(List<String> names);
 }

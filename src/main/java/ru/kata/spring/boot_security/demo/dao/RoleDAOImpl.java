@@ -5,6 +5,7 @@ import ru.kata.spring.boot_security.demo.model.Role;
 
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
+import java.util.Collections;
 import java.util.List;
 
 @Repository
@@ -45,5 +46,13 @@ public class RoleDAOImpl implements RoleDAO {
         em.createQuery("delete from Role r where r.id = :id")
                 .setParameter("id", id)
                 .executeUpdate();
+    }
+
+    @Override
+    public List<Role> findByNames(List<String> names) {
+        if (names == null || names.isEmpty()) return Collections.emptyList();
+        return em.createQuery("select r from Role r where r.name in :ns", Role.class)
+                .setParameter("ns", names)
+                .getResultList();
     }
 }
